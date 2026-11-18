@@ -1,4 +1,4 @@
-package com.example.raglab;
+package com.example.raglab.api;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -98,12 +98,4 @@ public final class OllamaClient {
         return objectMapper.readTree(response.body());
     }
 
-    public static void main(String[] args) throws IOException, InterruptedException {
-        String prompt = args.length == 0 ? "What is retrieval-augmented generation?" : String.join(" ", args);
-        OllamaClient client = new OllamaClient();
-
-        double[] embedding = client.embed(prompt);
-        System.out.println("Embedding dimensions: " + embedding.length);
-        System.out.println("Chat response: " + client.chat(prompt));
-    }
 }
