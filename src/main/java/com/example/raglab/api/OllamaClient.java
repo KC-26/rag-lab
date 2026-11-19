@@ -59,6 +59,10 @@ public final class OllamaClient {
         return vector;
     }
 
+    public String embeddingModel() {
+        return embeddingModel;
+    }
+
     public String chat(String prompt) throws IOException, InterruptedException {
         Objects.requireNonNull(prompt, "prompt");
         ObjectNode body = objectMapper.createObjectNode();

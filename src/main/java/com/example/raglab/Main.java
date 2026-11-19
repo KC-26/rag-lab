@@ -1,9 +1,9 @@
 package com.example.raglab;
 
 import com.example.raglab.api.OllamaClient;
-import com.example.raglab.reader.chunker.Chunk;
 import com.example.raglab.reader.chunker.Chunker;
 import com.example.raglab.reader.embedding.ChunkEmbedding;
+import com.example.raglab.reader.embedding.ChunkEmbeddingStore;
 import com.example.raglab.reader.loader.Document;
 import com.example.raglab.reader.loader.DocumentLoader;
 import com.example.raglab.reader.search.ChunkSearcher;
@@ -15,12 +15,12 @@ import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.StringJoiner;
 
 public final class Main {
     private static final Path DOCUMENT_PATH = Path.of("docs", "data");
+    private static final Path INDEX_PATH = Path.of(".raglab", "index.json");
 
     private Main() {
     }
@@ -31,17 +31,16 @@ public final class Main {
         Chunker chunker = new Chunker();
         OllamaClient ollamaClient = new OllamaClient();
         List<Document> documents = documentLoader.load(DOCUMENT_PATH);
-        List<ChunkEmbedding> indexedChunks = new ArrayList<>();
-
-        for (Document document : documents) {
-            for (Chunk chunk : chunker.chunk(document)) {
-                indexedChunks.add(new ChunkEmbedding(chunk, ollamaClient.embed(chunk.text())));
-            }
-        }
+        ChunkEmbeddingStore.IndexingResult indexingResult = new ChunkEmbeddingStore(INDEX_PATH)
+                .loadOrBuild(documents, chunker, ollamaClient.embeddingModel(), ollamaClient::embed);
+        List<ChunkEmbedding> indexedChunks = indexingResult.chunks();
 
         double elapsedSeconds = (System.nanoTime() - startTime) / 1_000_000_000.0;
-        System.out.printf("Indexed %d chunks in %.2f seconds.%n",
-                indexedChunks.size(), elapsedSeconds);
+        System.out.printf("Loaded %d chunks (%d newly embedded, %d cached documents) in %.2f seconds.%n",
+                indexedChunks.size(),
+                indexingResult.embeddedChunkCount(),
+                indexingResult.reusedDocumentCount(),
+                elapsedSeconds);
 
         ChunkSearcher searcher = new ChunkSearcher(indexedChunks, ollamaClient::embed);
         if (args.length > 0) {

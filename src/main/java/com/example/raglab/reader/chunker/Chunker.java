@@ -28,6 +28,14 @@ public final class Chunker {
         this.overlap = overlap;
     }
 
+    public int chunkSize() {
+        return chunkSize;
+    }
+
+    public int overlap() {
+        return overlap;
+    }
+
     public List<Chunk> chunk(Document document) {
         Objects.requireNonNull(document, "document");
         Objects.requireNonNull(document.text(), "document.text");
