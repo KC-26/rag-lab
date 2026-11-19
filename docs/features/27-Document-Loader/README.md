@@ -1,8 +1,7 @@
 # 27 - Document Loader
 
-The document loader reads files from a path and represents each as a
-`Document(filename, text)` record. Its implementation is in
-`../../../src/main/java/com/example/raglab/loader`.
+The document loader reads files into `Document(filename, text)` records. Its
+implementation is in `src/main/java/com/example/raglab/reader/loader`.
 
 ## Documents
 
@@ -11,9 +10,10 @@ The document loader reads files from a path and represents each as a
 - [Tasks](tasks/tasks.md)
 - [Changelog](changelog/CHANGELOG.md)
 - [Notes](notes/notes.md)
+- [Chunker feature](../28-Chunker/README.md)
 
 ## Current application integration
 
 `Main` loads from the project-relative `docs\data` directory, prints each
 loaded document's filename, and sends an optional command-line question to
-Ollama chat. Loading documents does not currently create embeddings.
+Ollama chat.

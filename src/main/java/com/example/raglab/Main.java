@@ -1,12 +1,11 @@
 package com.example.raglab;
 
 import com.example.raglab.api.OllamaClient;
-import com.example.raglab.loader.Document;
-import com.example.raglab.loader.DocumentLoader;
+import com.example.raglab.reader.loader.Document;
+import com.example.raglab.reader.loader.DocumentLoader;
 
 import java.io.IOException;
 import java.nio.file.Path;
-import java.util.Arrays;
 import java.util.List;
 
 public final class Main {
