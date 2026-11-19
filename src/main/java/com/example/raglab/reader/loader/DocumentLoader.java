@@ -1,11 +1,11 @@
-package com.example.raglab.loader;
+package com.example.raglab.reader.loader;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.Comparator;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Stream;
@@ -39,5 +39,4 @@ public final class DocumentLoader {
     private Document readDocument(Path path, String filename) throws IOException {
         return new Document(filename, Files.readString(path, StandardCharsets.UTF_8));
     }
-
 }
