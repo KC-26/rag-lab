@@ -1,6 +1,7 @@
 package com.example.raglab.reader.search;
 
 import com.example.raglab.reader.embedding.ChunkEmbedding;
+import com.example.raglab.reader.embedding.EmbeddingFunction;
 
 import java.io.IOException;
 import java.util.Comparator;
@@ -56,10 +57,5 @@ public final class ChunkSearcher {
 
         double similarity = dotProduct / (Math.sqrt(aMagnitudeSquared) * Math.sqrt(bMagnitudeSquared));
         return Math.clamp(similarity, -1.0, 1.0);
-    }
-
-    @FunctionalInterface
-    public interface EmbeddingFunction {
-        double[] embed(String text) throws IOException, InterruptedException;
     }
 }
