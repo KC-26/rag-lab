@@ -1,6 +1,6 @@
 # rag-lab
 
-A small Java 21 Maven client for a local Ollama server.
+A small Java 21 Spring Boot RAG API for a local Ollama server.
 
 The client uses `nomic-embed-text` for embeddings and `qwen3:14b-q4_K_M` for chat
 by default. Start Ollama and pull those models before running:
@@ -8,15 +8,29 @@ by default. Start Ollama and pull those models before running:
 ```shell
 ollama pull nomic-embed-text
 ollama pull qwen3:14b-q4_K_M
-mvn compile
-mvn exec:java -Dexec.mainClass=com.example.raglab.Main
+mvn spring-boot:run
 ```
 
-The CLI indexes `docs/data` once, then prompts for questions until `exit` or
-`quit`. It retrieves relevant chunks, asks Ollama to answer only from that
-context (and say when the context does not contain the answer), and prints the
-answer with source filenames. To ask a single question without entering the
-interactive loop, pass it as program arguments.
+At startup the app indexes documents from `docs/data` (reusing `.raglab/index.json`
+when possible). Send a question to `POST /ask` as JSON:
+
+```shell
+curl -X POST http://localhost:8080/ask \
+  -H "Content-Type: application/json" \
+  -d "{\"question\":\"What is the story about?\"}"
+```
+
+The response contains the generated answer and the source filenames:
+
+```json
+{
+  "answer": "The answer...",
+  "sources": ["01_red_dead_redemption_2.md"]
+}
+```
+
+See [feature 39: Expose as Spring Boot App](docs/features/39-Expose-As-SpringBoot-App/readme/README.md)
+for the API specification and implementation tasks.
 
 `com.example.raglab.api.OllamaClient` exposes `embed(String text)`, which calls
 `POST /api/embeddings` and returns a `double[]`, and `chat(String prompt)`,
